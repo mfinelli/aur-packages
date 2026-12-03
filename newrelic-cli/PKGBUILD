@@ -15,6 +15,7 @@ sha256sums=('3aae7cb09d01236a2ae309aac7bf8a62576209cf424ac1518878fbb6559ec02e')
 prepare() {
   cd $pkgname-$pkgver
   export GOPATH="${srcdir}/gopath"
+  export GOFLAGS="${GOFLAGS:+$GOFLAGS }-modcacherw"
   go mod download
 }
 
@@ -27,6 +28,7 @@ build() {
   export CGO_CXXFLAGS="$CXXFLAGS"
 
   export GOPATH="${srcdir}/gopath"
+  export GOFLAGS="${GOFLAGS:+$GOFLAGS }-modcacherw"
 
   go build \
     -o bin/newrelic \
